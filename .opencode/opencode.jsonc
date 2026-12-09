@@ -1,0 +1,38 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+
+    // 使用する AI のモデル
+    "model": "deepseek/deepseek-v4-flash",
+
+    // AI に読ませる授業用のルール
+    "instructions": [".opencode/rules.md"],
+
+    // AI が操作をする前に、確認を求めるかどうかの設定
+    "permissions": [
+        // HTML と CSS の編集は、毎回確認してから行う
+        { "action": "edit", "resource": "*.html", "effect": "ask" },
+        { "action": "edit", "resource": "*.css", "effect": "ask" }
+    ],
+
+    // 生徒がどのように頼んでも変更できない制限
+    "policies": [
+        // DeepSeek 以外の AI サービスは使わない
+        { "action": "provider.use", "resource": "*", "effect": "deny" },
+        { "action": "provider.use", "resource": "deepseek", "effect": "allow" },
+
+        // HTML と CSS 以外のファイルは編集しない
+        { "action": "tool.use", "resource": "edit:*", "effect": "deny" },
+        { "action": "tool.use", "resource": "edit:*.html", "effect": "allow" },
+        { "action": "tool.use", "resource": "edit:*.css", "effect": "allow" },
+
+        // コマンドは実行しない
+        { "action": "tool.use", "resource": "shell:*", "effect": "deny" },
+
+        // インターネットの検索・閲覧をしない
+        { "action": "tool.use", "resource": "webfetch:*", "effect": "deny" },
+        { "action": "tool.use", "resource": "websearch:*", "effect": "deny" },
+
+        // プロジェクトのフォルダの外にあるファイルには触れない
+        { "action": "tool.use", "resource": "external_directory:*", "effect": "deny" }
+    ]
+}
