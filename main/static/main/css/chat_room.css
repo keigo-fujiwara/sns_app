@@ -1,0 +1,103 @@
+.chat-room-section {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.chat-room-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.chat-room-header a {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.chat-room-header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* メッセージを縦に並べ、多くなったら一覧の中だけスクロールする */
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 360px;
+    max-height: 55vh;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: var(--background);
+}
+
+/* 相手のメッセージ（左寄せ） */
+.chat-message {
+    align-self: flex-start;
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+/* 自分のメッセージ（右寄せ） */
+.my-message {
+    align-self: flex-end;
+    color: var(--surface);
+    background-color: var(--accent);
+}
+
+.chat-sender {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.chat-content {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.chat-time {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+/* 紫色の背景の上でも読みやすいように、自分のメッセージの日時は白っぽくする */
+.my-message .chat-time {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.empty-chats {
+    margin: auto;
+    color: var(--muted);
+    text-align: center;
+}
+
+.chat-room-section .form-alert {
+    margin: 20px 20px 0;
+}
+
+.chat-form {
+    padding: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.chat-form textarea {
+    min-height: 96px;
+}
+
+.chat-form .primary-button {
+    width: 100%;
+}

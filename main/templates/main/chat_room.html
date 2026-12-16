@@ -1,1 +1,46 @@
-<h1>チャットルーム</h1>
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}{{ chat_partner.username }}さんとのチャット{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/chat_room.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="chat-room-section">
+    <div class="chat-room-header">
+        <a href="{% url 'chat_list' %}">戻る</a>
+        <h1>{{ chat_partner.username }}</h1>
+    </div>
+
+    <div class="chat-messages">
+        {% for chat in chats %}
+            <div class="chat-message{% if chat.sent_by == request.user %} my-message{% endif %}">
+                <span class="chat-sender">{{ chat.sent_by.username }}</span>
+                <p class="chat-content">{{ chat.content|linebreaksbr }}</p>
+                <time datetime="{{ chat.chat_at|date:'c' }}" class="chat-time">
+                    {{ chat.chat_at|date:"Y年n月j日 H:i" }}
+                </time>
+            </div>
+        {% empty %}
+            <p class="empty-chats">まだメッセージがありません</p>
+        {% endfor %}
+    </div>
+
+    {% if error %}
+        <p class="form-alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" class="chat-form">
+        {% csrf_token %}
+
+        <div class="form-field">
+            <label for="text">メッセージ</label>
+            <textarea id="text" name="text" maxlength="500" required>{{ text }}</textarea>
+        </div>
+
+        <button type="submit" class="primary-button">送信する</button>
+    </form>
+</section>
+{% endblock %}
