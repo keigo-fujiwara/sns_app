@@ -118,3 +118,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # 以下を追加
 AUTH_USER_MODEL = "main.User"
+
+
+# 以下を追加
+LOGIN_URL = "admin:login"
