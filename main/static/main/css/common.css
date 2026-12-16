@@ -1,0 +1,106 @@
+/* アプリ全体で共通して使う CSS */
+
+/* アプリで使用する色のセット（CSS 変数） */
+:root {
+    --ink: #202028;
+    --muted: #777783;
+    --line: #e8e8ed;
+    --surface: #ffffff;
+    --background: #f7f7fa;
+    --accent: #6c5ce7;
+    --accent-dark: #5546d4;
+    --danger: #d94352;
+    --shadow: 0 8px 20px rgba(30, 28, 45, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* リンクや入力フォームの統一設定 */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* ボタン */
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--surface);
+    background-color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: var(--accent-dark);
+}
+
+/* フォームの入力欄 */
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid #d9d9e0;
+    border-radius: 12px;
+    outline: none;
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input[type="file"] {
+    padding: 9px;
+    background-color: #fafafd;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.13);
+}
+
+/* エラーメッセージ */
+.form-alert {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    color: var(--danger);
+    background: #fff2f3;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.form-alert p {
+    margin: 0;
+}

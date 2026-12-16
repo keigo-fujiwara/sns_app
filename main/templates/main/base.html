@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}sample_sns{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'main/css/common.css' %}">
+        <link rel="stylesheet" href="{% static 'main/css/base.css' %}">
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body>
+        {# ここからヘッダーを追加 #}
+        <header class="site-header">
+            <a href="{% url 'home' %}" class="site-logo">sample_sns</a>
+        </header>
+        {# ここまで #}
+        <main class="site-main">
+            {% block content %}{% endblock %}
+        </main>
+        {# ここからフッターを追加 #}
+        <footer class="site-footer">
+            <nav class="footer-nav">
+                <a href="{% url 'home' %}">ホーム</a>
+                <a href="{% url 'account' request.user.pk %}">アカウント</a>
+                <a href="{% url 'chat_list' %}">チャット</a>
+            </nav>
+        </footer>
+        {# ここまで #}
+    </body>
+</html>
