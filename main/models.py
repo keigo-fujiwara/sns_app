@@ -98,3 +98,30 @@ class Like(models.Model):
                 name="unique_like",
             ),
         ]
+
+
+class Follow(models.Model):
+    follow_by = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="following",
+    )
+    follow_to = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="followers",
+    )
+
+    class Meta:
+        constraints = [
+            # 同じユーザーを 2 回以上フォローできないようにする
+            models.UniqueConstraint(
+                fields=["follow_by", "follow_to"],
+                name="unique_follow",
+            ),
+            # 自分自身をフォローできないようにする
+            models.CheckConstraint(
+                check=~models.Q(follow_by=models.F("follow_to")),
+                name="prevent_self_follow",
+            ),
+        ]
