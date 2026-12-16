@@ -10,7 +10,19 @@
 {% block content %}
 <section class="account-profile">
     <h1>{{ account_user.username }}</h1>
-    <p>投稿 {{ posts|length }} 件</p>  {# 新しく追加 #}
+    <p>投稿 {{ posts|length }} 件</p>
+    <p class="account-follow-count">
+        <span>フォロー中 {{ account_user.following.count }}</span>
+        <span>フォロワー {{ account_user.followers.count }}</span>
+    </p>
+    {% if account_user != request.user %}
+        <form method="post" action="{% url 'follow' account_user.pk %}" class="account-follow">
+            {% csrf_token %}
+            <button type="submit">
+                {% if is_following %}フォロー解除{% else %}フォローする{% endif %}
+            </button>
+        </form>
+    {% endif %}
 </section>
 <section class="account-posts">
     <h2>投稿</h2>

@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from .models import Chat, ChatRoom, Like, Post, User
+from .models import Chat, ChatRoom, Follow, Like, Post, User
 
 
 @login_required
@@ -52,11 +52,15 @@ def post_form(request):
 def account(request, user_id):
     account_user = get_object_or_404(User, pk=user_id)
     posts = Post.objects.filter(post_by=account_user)
-    post_count = posts.count()  # 新しく追加
+    post_count = posts.count()
+    is_following = Follow.objects.filter(
+        follow_by=request.user, follow_to=account_user
+    ).exists()
     context = {
         "account_user": account_user,
         "posts": posts,
-        "post_count": post_count,  # 新しく追加
+        "post_count": post_count,
+        "is_following": is_following, 
     }
     return render(request, "main/account.html", context)
 
@@ -125,3 +129,16 @@ def like(request, post_id):
     else:
         Like.objects.create(like_by=request.user, like_to=post)
     return redirect("home")
+
+
+@require_POST
+@login_required
+def follow(request, user_id):
+    account_user = get_object_or_404(User, pk=user_id)
+    if account_user != request.user:
+        follows = Follow.objects.filter(follow_by=request.user, follow_to=account_user)
+        if follows.exists():
+            follows.delete()
+        else:
+            Follow.objects.create(follow_by=request.user, follow_to=account_user)
+    return redirect("account", user_id=account_user.pk)
