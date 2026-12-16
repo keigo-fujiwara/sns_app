@@ -1,1 +1,22 @@
-<h1>チャット一覧</h1>
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}チャット{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/chat_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="chat-list-section">
+    <h1>チャット</h1>
+
+    <div class="chat-user-list">
+        {% for user in users %}
+            <a href="{% url 'chat_room' user.pk %}" class="chat-user">{{ user.username }}</a>
+        {% empty %}
+            <p class="empty-users">他のユーザーがいません</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

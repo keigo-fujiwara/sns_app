@@ -45,12 +45,24 @@ def post_form(request):
 
 @login_required
 def account(request, user_id):
-    return render(request, "main/account.html")
+    account_user = get_object_or_404(User, pk=user_id)
+    posts = Post.objects.filter(post_by=account_user)
+    post_count = posts.count()  # 新しく追加
+    context = {
+        "account_user": account_user,
+        "posts": posts,
+        "post_count": post_count,  # 新しく追加
+    }
+    return render(request, "main/account.html", context)
 
 
 @login_required
 def chat_list(request):
-    return render(request, "main/chat_list.html")
+    users = User.objects.exclude(pk=request.user.pk).order_by("username")
+    context = {
+        "users": users,
+    }
+    return render(request, "main/chat_list.html", context)
 
 
 @login_required

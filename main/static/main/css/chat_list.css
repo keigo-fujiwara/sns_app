@@ -1,0 +1,37 @@
+.chat-list-section {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.chat-list-section h1 {
+    margin: 0;
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 24px;
+}
+
+.chat-user {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+}
+
+/* 最後のユーザーの下には区切り線を引かない */
+.chat-user:last-child {
+    border-bottom: 0;
+}
+
+.chat-user:hover {
+    background-color: var(--background);
+}
+
+.empty-users {
+    margin: 0;
+    padding: 48px 20px;
+    color: var(--muted);
+    text-align: center;
+}

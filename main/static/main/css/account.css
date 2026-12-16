@@ -1,0 +1,46 @@
+.account-profile {
+    padding: 24px 16px;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface);
+}
+
+.account-profile h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.account-posts {
+    margin-top: 24px;
+}
+
+.account-posts h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+/* 投稿画像を 3 列のタイル状に並べる */
+.account-post-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.account-post {
+    aspect-ratio: 1 / 1;
+}
+
+.account-post img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* グリッドの 1 列目から最後の列まで、幅いっぱいに表示する */
+.empty-posts {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 48px 20px;
+    color: var(--muted);
+    text-align: center;
+}
