@@ -6,7 +6,11 @@ from .models import Chat, ChatRoom, Post, User
 
 @login_required
 def home(request):
-    return render(request, "main/home.html")
+    posts = Post.objects.all()
+    context = {
+        "posts": posts,
+    }
+    return render(request, "main/home.html", context)
 
 
 @login_required

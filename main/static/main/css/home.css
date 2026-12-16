@@ -1,0 +1,101 @@
+.post-list {
+    display: grid;
+    gap: 24px;
+}
+
+.post-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 10px 14px;
+}
+
+.post-user {
+    overflow: hidden;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.post-header time {
+    margin-left: 16px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* 画像を表示する領域を正方形にする */
+.post-image-area {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 縦横比を保ったまま領域いっぱいに表示し、はみ出した部分は切り取る */
+    object-fit: cover;
+}
+
+.post-caption {
+    margin: 0;
+    padding: 14px;
+    /* 長い英数字の文字列でも折り返す */
+    overflow-wrap: anywhere;
+}
+
+.empty-posts {
+    padding: 48px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--surface);
+    text-align: center;
+}
+
+.empty-posts h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.empty-posts p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.post-create {
+    position: fixed;
+    bottom: 80px;
+    /* 投稿一覧（幅 680px）の右隣に配置し、画面が狭いときは画面の右端に寄せる */
+    left: min(calc(50% + 364px), calc(100% - 68px));
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    color: var(--surface);
+    background-color: var(--accent);
+    box-shadow: var(--shadow);
+    font-size: 30px;
+}
+
+.post-create:hover {
+    background-color: var(--accent-dark);
+}
+
+@media (max-width: 560px) {
+    .post-list {
+        gap: 16px;
+    }
+
+    .post-card {
+        border-radius: 8px;
+    }
+}

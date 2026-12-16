@@ -1,7 +1,35 @@
 {% extends "main/base.html" %}
+{% load static %}
 
 {% block title %}ホーム{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'main/css/home.css' %}">
+{% endblock %}
+
 {% block content %}
-<h1>ホーム</h1>
+<div class="post-list">
+    {% for post in posts %}
+        <article class="post-card">
+            <div class="post-header">
+                <a href="{% url 'account' post.post_by.pk %}" class="post-user">
+                    {{ post.post_by.username }}
+                </a>
+                <time datetime="{{ post.post_at|date:'c' }}">
+                    {{ post.post_at|date:"Y年n月j日 H:i" }}
+                </time>
+            </div>
+            <div class="post-image-area">
+                <img src="{{ post.image.url }}" alt="{{ post.post_by.username }}さんの投稿画像" class="post-image">
+            </div>
+            <p class="post-caption">{{ post.text|linebreaksbr }}</p>
+        </article>
+    {% empty %}
+        <section class="empty-posts">
+            <h2>まだ投稿がありません</h2>
+            <p>最初の写真を投稿してみましょう！</p>
+        </section>
+    {% endfor %}
+</div>
+<a href="{% url 'post_form' %}" class="post-create">+</a>
 {% endblock %}
