@@ -1,14 +1,19 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
-from .models import Chat, ChatRoom, Post, User
+from .models import Chat, ChatRoom, Like, Post, User
 
 
 @login_required
 def home(request):
     posts = Post.objects.all()
+    liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
+        "like_to_id", flat=True
+    )
     context = {
         "posts": posts,
+        "liked_post_ids": liked_post_ids,
     }
     return render(request, "main/home.html", context)
 
@@ -108,3 +113,15 @@ def chat_room(request, user_id):
         "error": error,
     }
     return render(request, "main/chat_room.html", context)
+
+
+@require_POST
+@login_required
+def like(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    likes = Like.objects.filter(like_by=request.user, like_to=post)
+    if likes.exists():
+        likes.delete()
+    else:
+        Like.objects.create(like_by=request.user, like_to=post)
+    return redirect("home")

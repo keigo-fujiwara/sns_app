@@ -23,6 +23,13 @@
                 <img src="{{ post.image.url }}" alt="{{ post.post_by.username }}さんの投稿画像" class="post-image">
             </div>
             <p class="post-caption">{{ post.text|linebreaksbr }}</p>
+            <form method="post" action="{% url 'like' post.pk %}" class="post-like">
+                {% csrf_token %}
+                <button type="submit">
+                    {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
+                </button>
+                <span>{{ post.likes.count }}</span>
+            </form>
         </article>
     {% empty %}
         <section class="empty-posts">
