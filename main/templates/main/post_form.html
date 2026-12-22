@@ -32,3 +32,9 @@
     </form>
 </section>
 {% endblock %}
+
+{# ここから post_draft.js を読み込む部分を追加 #}
+{% block extra_js %}
+<script src="{% static 'main/js/post_draft.js' %}"></script>
+{% endblock %}
+{# ここまで #}

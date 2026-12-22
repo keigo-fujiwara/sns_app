@@ -35,6 +35,16 @@
 .post-image-area {
     aspect-ratio: 1 / 1;
     overflow: hidden;
+    cursor: pointer;
+}
+
+/* is-expanded が付いているときは、画像の全体を表示する */
+.post-image-area.is-expanded {
+    aspect-ratio: auto;
+}
+
+.post-image-area.is-expanded .post-image {
+    height: auto;
 }
 
 .post-image {

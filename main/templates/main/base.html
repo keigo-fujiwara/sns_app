@@ -10,15 +10,21 @@
         {% block extra_css %}{% endblock %}
     </head>
     <body>
-        {# ここからヘッダーを追加 #}
         <header class="site-header">
             <a href="{% url 'home' %}" class="site-logo">sample_sns</a>
+            {# ここから設定ボタンと設定メニューを追加 #}
+            <button type="button" class="settings-button" id="settings-button">設定</button>
+            <div class="settings-menu" id="settings-menu" hidden>
+                <label class="theme-setting">
+                    <span>ダークモード</span>
+                    <input type="checkbox" id="theme-toggle">
+                </label>
+            </div>
+            {# ここまで #}
         </header>
-        {# ここまで #}
         <main class="site-main">
             {% block content %}{% endblock %}
         </main>
-        {# ここからフッターを追加 #}
         <footer class="site-footer">
             <nav class="footer-nav">
                 <a href="{% url 'home' %}">ホーム</a>
@@ -26,6 +32,8 @@
                 <a href="{% url 'chat_list' %}">チャット</a>
             </nav>
         </footer>
-        {# ここまで #}
+        {# ↓base.js を読み込む部分を追加 #}
+        <script src="{% static 'main/js/base.js' %}"></script>
+        {% block extra_js %}{% endblock %}
     </body>
 </html>

@@ -54,6 +54,59 @@ body {
     text-align: center;
 }
 
+.settings-button {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    padding: 4px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    background-color: var(--surface);
+    cursor: pointer;
+}
+
+.settings-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    min-width: 200px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+/* hidden 属性が付いているときは、必ず表示しない */
+.settings-menu[hidden] {
+    display: none;
+}
+
+.theme-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+/* 以下を追加 */
+/* <html> に dark-mode クラスが付いているときは、暗い色を使う */
+:root.dark-mode {
+    color-scheme: dark;
+    --ink: #f2f2f5;
+    --muted: #aaaab5;
+    --line: #3a3a42;
+    --surface: #24242b;
+    --background: #17171c;
+    --accent: #8b7cf6;
+    --accent-dark: #7665e8;
+}
+
 /* 画面の幅が 560px 以下（スマートフォンなど）のときの表示 */
 @media (max-width: 560px) {
     .site-main {

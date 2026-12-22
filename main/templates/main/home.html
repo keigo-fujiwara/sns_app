@@ -40,3 +40,8 @@
 </div>
 <a href="{% url 'post_form' %}" class="post-create">+</a>
 {% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/read_more.js' %}"></script>
+<script src="{% static 'main/js/image_expand.js' %}"></script>
+{% endblock %}
