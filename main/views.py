@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
@@ -22,6 +23,8 @@ def home(request):
     else:
         sort = "new"
         posts = posts.order_by("-post_at")
+
+    posts = posts[:10]
 
     context = {
         "posts": posts,
@@ -167,8 +170,19 @@ def like(request, post_id):
     likes = Like.objects.filter(like_by=request.user, like_to=post)
     if likes.exists():
         likes.delete()
+        is_liked = False
     else:
         Like.objects.create(like_by=request.user, like_to=post)
+        is_liked = True
+
+    # JavaScript（fetch）から送られてきた場合に JSON で結果を返す部分を追加
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+                "is_liked": is_liked,
+                "like_count": post.likes.count(),
+            }
+        )
     return redirect("home")
 
 
@@ -176,12 +190,24 @@ def like(request, post_id):
 @login_required
 def follow(request, user_id):
     account_user = get_object_or_404(User, pk=user_id)
+    is_following = False 
     if account_user != request.user:
         follows = Follow.objects.filter(follow_by=request.user, follow_to=account_user)
         if follows.exists():
             follows.delete()
+            is_following = False
         else:
             Follow.objects.create(follow_by=request.user, follow_to=account_user)
+            is_following = True
+
+    # JavaScript（fetch）から送られてきた場合に JSON で結果を返す部分を追加
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return JsonResponse(
+            {
+                "is_following": is_following,
+                "follower_count": account_user.followers.count(),
+            }
+        )
     return redirect("account", user_id=account_user.pk)
 
 
@@ -189,3 +215,33 @@ def follow(request, user_id):
 def new_post_count(request, post_id):
     count = Post.objects.filter(pk__gt=post_id).count()
     return JsonResponse({"count": count})
+
+
+# ここから post_list 関数を追加
+@login_required
+def post_list(request):
+    # ?offset=10 なら、11 件目から 10 件を取得する
+    offset = int(request.GET.get("offset", "0"))
+    posts = Post.objects.all()[offset : offset + 10]
+    liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
+        "like_to_id", flat=True
+    )
+
+    # 投稿 1 件ずつ HTML を作り、つなげる
+    html = ""
+    for post in posts:
+        html += render_to_string(
+            "main/post_card.html",
+            {
+                "post": post,
+                "liked_post_ids": liked_post_ids,
+            },
+            request=request,
+        )
+
+    return JsonResponse(
+        {
+            "html": html,
+            "has_more": Post.objects.count() > offset + 10,
+        }
+    )

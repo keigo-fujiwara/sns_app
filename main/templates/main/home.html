@@ -13,29 +13,9 @@
     <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">いいね順</button>
 </div>
 <button type="button" class="new-posts-button" id="new-posts-button" data-url="{% url 'new_post_count' posts.first.pk|default:0 %}" hidden></button>
-<div class="post-list">
+<div class="post-list" id="post-list" data-url="{% url 'post_list' %}">
     {% for post in posts %}
-        <article class="post-card">
-            <div class="post-header">
-                <a href="{% url 'account' post.post_by.pk %}" class="post-user">
-                    {{ post.post_by.username }}
-                </a>
-                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time">
-                    {{ post.post_at|date:"Y年n月j日 H:i" }}
-                </time>
-            </div>
-            <div class="post-image-area">
-                <img src="{{ post.image.url }}" alt="{{ post.post_by.username }}さんの投稿画像" class="post-image">
-            </div>
-            <p class="post-caption">{{ post.text|linebreaksbr }}</p>
-            <form method="post" action="{% url 'like' post.pk %}" class="post-like">
-                {% csrf_token %}
-                <button type="submit">
-                    {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
-                </button>
-                <span>{{ post.likes.count }}</span>
-            </form>
-        </article>
+        {% include "main/post_card.html" %}
     {% empty %}
         <section class="empty-posts">
             <h2>まだ投稿がありません</h2>
@@ -46,10 +26,13 @@
 <a href="{% url 'post_form' %}" class="post-create">+</a>
 {% endblock %}
 
+
 {% block extra_js %}
 <script src="{% static 'main/js/read_more.js' %}"></script>
 <script src="{% static 'main/js/image_expand.js' %}"></script>
 <script src="{% static 'main/js/relative_time.js' %}"></script>
 <script src="{% static 'main/js/new_posts.js' %}"></script>
 <script src="{% static 'main/js/account.js' %}"></script>
+<script src="{% static 'main/js/like.js' %}"></script>
+<script src="{% static 'main/js/infinite_scroll.js' %}"></script>
 {% endblock %}

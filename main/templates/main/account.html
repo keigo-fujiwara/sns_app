@@ -13,10 +13,12 @@
     <p>投稿 {{ posts|length }} 件</p>
     <p class="account-follow-count">
         <span>フォロー中 {{ account_user.following.count }}</span>
-        <span>フォロワー {{ account_user.followers.count }}</span>
+        {# ↓フォロワーの数を span で囲む #}
+        <span>フォロワー <span id="follower-count">{{ account_user.followers.count }}</span></span>
     </p>
     {% if account_user != request.user %}
-        <form method="post" action="{% url 'follow' account_user.pk %}" class="account-follow">
+        {# ↓id を追加 #}
+        <form method="post" action="{% url 'follow' account_user.pk %}" class="account-follow" id="follow-form">
             {% csrf_token %}
             <button type="submit">
                 {% if is_following %}フォロー解除{% else %}フォローする{% endif %}
@@ -45,6 +47,9 @@
 </section>
 {% endblock %}
 
+
+{# ここから follow.js を読み込む部分を追加 #}
 {% block extra_js %}
 <script src="{% static 'main/js/account.js' %}"></script>
+<script src="{% static 'main/js/follow.js' %}"></script>
 {% endblock %}

@@ -1,0 +1,21 @@
+<article class="post-card">
+    <div class="post-header">
+        <a href="{% url 'account' post.post_by.pk %}" class="post-user">
+            {{ post.post_by.username }}
+        </a>
+        <time datetime="{{ post.post_at|date:'c' }}">
+            {{ post.post_at|date:"Y年n月j日 H:i" }}
+        </time>
+    </div>
+    <div class="post-image-area">
+        <img src="{{ post.image.url }}" alt="{{ post.post_by.username }}さんの投稿画像" class="post-image">
+    </div>
+    <p class="post-caption">{{ post.text|linebreaksbr }}</p>
+    <form method="post" action="{% url 'like' post.pk %}" class="post-like">
+        {% csrf_token %}
+        <button type="submit" class="like-button{% if post.pk in liked_post_ids %} is-liked{% endif %}">
+            {% if post.pk in liked_post_ids %}♥{% else %}♡{% endif %}
+        </button>
+        <span class="like-count">{{ post.likes.count }}</span>
+    </form>
+</article>
