@@ -26,6 +26,13 @@
 </section>
 <section class="account-posts">
     <h2>投稿</h2>
+    <div class="sort-tabs">
+        <button type="button" class="sort-tab{% if sort == 'new' %} is-active{% endif %}" data-sort="new">新しい順</button>
+        <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">いいね順</button>
+        <button type="button" class="sort-tab{% if sort == 'week' %} is-active{% endif %}" data-sort="week">今週の人気</button>
+        <button type="button" class="sort-tab{% if sort == 'trend' %} is-active{% endif %}" data-sort="trend">急上昇</button>
+        <button type="button" class="sort-tab{% if sort == 'old' %} is-active{% endif %}" data-sort="old">古い順</button>
+    </div>
     <div class="account-post-list">
         {% for post in posts %}
             <article class="account-post">
@@ -36,4 +43,8 @@
         {% endfor %}
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/account.js' %}"></script>
 {% endblock %}

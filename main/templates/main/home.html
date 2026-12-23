@@ -8,6 +8,10 @@
 {% endblock %}
 
 {% block content %}
+<div class="sort-tabs">
+    <button type="button" class="sort-tab{% if sort == 'new' %} is-active{% endif %}" data-sort="new">新しい順</button>
+    <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">いいね順</button>
+</div>
 <button type="button" class="new-posts-button" id="new-posts-button" data-url="{% url 'new_post_count' posts.first.pk|default:0 %}" hidden></button>
 <div class="post-list">
     {% for post in posts %}
@@ -47,4 +51,5 @@
 <script src="{% static 'main/js/image_expand.js' %}"></script>
 <script src="{% static 'main/js/relative_time.js' %}"></script>
 <script src="{% static 'main/js/new_posts.js' %}"></script>
+<script src="{% static 'main/js/account.js' %}"></script>
 {% endblock %}

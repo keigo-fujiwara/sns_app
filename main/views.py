@@ -1,6 +1,10 @@
+from datetime import timedelta
+
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .models import Chat, ChatRoom, Follow, Like, Post, User
@@ -8,13 +12,21 @@ from .models import Chat, ChatRoom, Follow, Like, Post, User
 
 @login_required
 def home(request):
-    posts = Post.objects.all()
+    posts = Post.objects.annotate(like_count=Count("likes"))
     liked_post_ids = Like.objects.filter(like_by=request.user).values_list(
         "like_to_id", flat=True
     )
+    sort = request.GET.get("sort", "new")
+    if sort == "popular":
+        posts = posts.order_by("-like_count", "-post_at")
+    else:
+        sort = "new"
+        posts = posts.order_by("-post_at")
+
     context = {
         "posts": posts,
         "liked_post_ids": liked_post_ids,
+        "sort": sort,
     }
     return render(request, "main/home.html", context)
 
@@ -52,16 +64,44 @@ def post_form(request):
 @login_required
 def account(request, user_id):
     account_user = get_object_or_404(User, pk=user_id)
-    posts = Post.objects.filter(post_by=account_user)
+    posts = Post.objects.filter(post_by=account_user).annotate(
+        like_count=Count("likes")
+    )
     post_count = posts.count()
     is_following = Follow.objects.filter(
         follow_by=request.user, follow_to=account_user
     ).exists()
+
+    sort = request.GET.get("sort", "new")
+    if sort == "popular":
+        posts = posts.order_by("-like_count", "-post_at")
+    elif sort == "week":
+        # 今から 7 日前の日時
+        one_week_ago = timezone.now() - timedelta(days=7)
+        posts = posts.filter(post_at__gte=one_week_ago).order_by(
+            "-like_count", "-post_at"
+        )
+    elif sort == "trend":
+        # 今から 1 日前の日時
+        one_day_ago = timezone.now() - timedelta(days=1)
+        posts = posts.annotate(
+            recent_like_count=Count(
+                "likes",
+                filter=Q(likes__liked_at__gte=one_day_ago),
+            )
+        ).order_by("-recent_like_count", "-post_at")
+    elif sort == "old":
+        posts = posts.order_by("post_at")
+    else:
+        sort = "new"
+        posts = posts.order_by("-post_at")
+
     context = {
         "account_user": account_user,
         "posts": posts,
         "post_count": post_count,
         "is_following": is_following, 
+        "sort": sort,
     }
     return render(request, "main/account.html", context)
 

@@ -44,3 +44,25 @@
     color: var(--muted);
     text-align: center;
 }
+
+.sort-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sort-tab {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    background-color: var(--surface);
+    cursor: pointer;
+}
+
+/* 選ばれている並び順のボタン */
+.sort-tab.is-active {
+    border-color: var(--accent);
+    color: var(--surface);
+    background-color: var(--accent);
+}
