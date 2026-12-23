@@ -8,6 +8,7 @@
 {% endblock %}
 
 {% block content %}
+<button type="button" class="new-posts-button" id="new-posts-button" data-url="{% url 'new_post_count' posts.first.pk|default:0 %}" hidden></button>
 <div class="post-list">
     {% for post in posts %}
         <article class="post-card">
@@ -15,7 +16,7 @@
                 <a href="{% url 'account' post.post_by.pk %}" class="post-user">
                     {{ post.post_by.username }}
                 </a>
-                <time datetime="{{ post.post_at|date:'c' }}">
+                <time datetime="{{ post.post_at|date:'c' }}" class="relative-time">
                     {{ post.post_at|date:"Y年n月j日 H:i" }}
                 </time>
             </div>
@@ -44,4 +45,6 @@
 {% block extra_js %}
 <script src="{% static 'main/js/read_more.js' %}"></script>
 <script src="{% static 'main/js/image_expand.js' %}"></script>
+<script src="{% static 'main/js/relative_time.js' %}"></script>
+<script src="{% static 'main/js/new_posts.js' %}"></script>
 {% endblock %}

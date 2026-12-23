@@ -100,6 +100,19 @@
     background-color: var(--accent-dark);
 }
 
+/* ここから新しい投稿を知らせるボタンを追加 */
+.new-posts-button {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--surface);
+    font-weight: bold;
+    cursor: pointer;
+}
+
 @media (max-width: 560px) {
     .post-list {
         gap: 16px;

@@ -19,7 +19,7 @@
             <div class="chat-message{% if chat.sent_by == request.user %} my-message{% endif %}">
                 <span class="chat-sender">{{ chat.sent_by.username }}</span>
                 <p class="chat-content">{{ chat.content|linebreaksbr }}</p>
-                <time datetime="{{ chat.chat_at|date:'c' }}" class="chat-time">
+                <time datetime="{{ chat.chat_at|date:'c' }}" class="chat-time relative-time">
                     {{ chat.chat_at|date:"Y年n月j日 H:i" }}
                 </time>
             </div>
@@ -43,4 +43,8 @@
         <button type="submit" class="primary-button">送信する</button>
     </form>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/relative_time.js' %}"></script>
 {% endblock %}

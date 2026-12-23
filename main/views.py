@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -142,3 +143,9 @@ def follow(request, user_id):
         else:
             Follow.objects.create(follow_by=request.user, follow_to=account_user)
     return redirect("account", user_id=account_user.pk)
+
+
+@login_required
+def new_post_count(request, post_id):
+    count = Post.objects.filter(pk__gt=post_id).count()
+    return JsonResponse({"count": count})

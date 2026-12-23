@@ -10,4 +10,5 @@ urlpatterns = [
     path("chat_room/<int:user_id>/", views.chat_room, name="chat_room"),
     path("post/<int:post_id>/like/", views.like, name="like"),
     path("account/<int:user_id>/follow/", views.follow, name="follow"),
+    path("new_post_count/<int:post_id>/", views.new_post_count, name="new_post_count"), 
 ]
